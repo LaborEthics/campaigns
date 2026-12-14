@@ -1,0 +1,12 @@
+# Default ownership: Labor Ethics maintainers review all briefs, scripts, and templates.
+* contact@laborethics.org
+
+# Core validator and CI workflows
+/scripts/ contact@laborethics.org
+/.github/ contact@laborethics.org
+/AGENTS.md contact@laborethics.org
+/LICENSE contact@laborethics.org
+
+# Per-state chapter overlays (add one line per onboarded state team):
+# /campaigns/human-review-first/states/us-oh.json @oh-lead-1 @oh-policy-lead
+# /campaigns/*/states/us-ca.json @ca-lead-1 @ca-policy-lead

@@ -1,0 +1,35 @@
+# Licensing & Affiliation Notice
+
+This repository uses two permissive licenses so workers, researchers, nonprofits, and legislative staffers can reuse policy language freely while keeping tooling clearly licensed.
+
+---
+
+## 1. Policy Briefs, Research Dossiers & Documentation — CC0 1.0 Public Domain Dedication
+
+(`campaigns/`, `README.md`, `AGENTS.md`, `.github/`)
+
+To the extent possible under law, the contributors have waived all copyright and related or neighboring rights to the campaign copy, policy proposals, constituent letter templates, state overlays, and research notes in this repository under the Creative Commons CC0 1.0 Universal Public Domain Dedication:
+
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Anyone may copy, adapt, translate, and reuse the policy text freely without attribution requirements. *(Third-party Terms of Service quotes remain the property of their respective companies and are cited for commentary and policy analysis.)*
+
+---
+
+## 2. Validation & Triage Scripts — MIT License
+
+(`scripts/`)
+
+Copyright (c) 2026 Labor Ethics contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+---
+
+## 3. Name & Domain Boundary
+
+The open licenses above cover the policy text and scripts, not endorsement or affiliation. The **Labor Ethics** name and **`laborethics.org`** domain belong solely to the official hosted project and its listed US state chapters (see `laborethics/platform` `docs/CHAPTERS.md`).

@@ -1,0 +1,53 @@
+name: Share a Hiring / Fine-Print Receipt
+description: Submit a primary-source link (Terms of Service, FAQ, job listing, or statute) showing a hiring practice or policy gap.
+title: "[Receipt] "
+labels: ["receipt"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing primary-source evidence. **Please do not include personal contact details, applicant IDs, or links to individual recruiters' LinkedIn profiles (`linkedin.com/in/`).** Cite official company terms, candidate FAQs, job postings, or government pages only.
+  - type: dropdown
+    id: campaign
+    attributes:
+      label: Related campaign
+      description: Which campaign or scoping issue does this receipt support?
+      options:
+        - Ghost Jobs & Auto-Reposted Listings
+        - Honest Pay Ranges
+        - Human Review First
+        - New Issue / Other
+    validations:
+      required: true
+  - type: input
+    id: company
+    attributes:
+      label: Company or hiring platform name
+      description: Name the employer, hiring platform, or government agency only — never an individual recruiter.
+      placeholder: "e.g., Example Employer Inc. or HireVue"
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Primary-source https:// URL
+      description: Direct link to the Terms of Service, privacy notice, candidate FAQ, public job posting, or official statute (`https://` required; no URL shorteners or personal LinkedIn profiles).
+      placeholder: "https://example.com/terms"
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: Verbatim fine-print quote or exact requirement observed
+      description: Paste the exact sentence(s) from the Terms of Service, posting, or screen prompt (with date observed).
+      placeholder: "Quote the exact policy text or step required to apply..."
+    validations:
+      required: true
+  - type: input
+    id: jurisdiction
+    attributes:
+      label: State or remote jurisdiction context
+      description: Where is the job located or open to remote applicants?
+      placeholder: "e.g., New York, Ohio, or Remote U.S."
+    validations:
+      required: true

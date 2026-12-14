@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "campaignSlug": "human-review-first",
+  "region": "US-NY",
+  "rolloutStatus": "live",
+  "operator": "official",
+  "intakeCampaignId": "video-gates",
+  "lastVerified": "2026-12-12",
+  "session": {
+    "badge": "Active · Jan 2027 Session",
+    "shortLabel": "Jan 2027"
+  },
+  "loophole": {
+    "heading": "Why current NY law doesn't solve this:",
+    "body": "NYC Local Law 144 applies only when software scores or ranks candidates for a job tied to New York City. It requires a bias audit within the past year and advance notice to candidates who live in the city. It does not stop employers from requiring a video interview upfront or make them offer an alternative, it never mentions independent contractors, and it does not reach jobs with no New York City tie."
+  },
+  "organizerCredit": "Organized by New York job seekers.",
+  "statewideOfficesHeading": "Key Albany Committees & Official Street Lookups",
+  "statewideOffices": [
+    {
+      "name": "NYS Senate Internet & Technology Committee",
+      "subtitle": "Chair: Sen. Kristen Gonzalez",
+      "email": "gonzalez@nysenate.gov",
+      "committeeName": "NYS Senate Internet & Technology Committee",
+      "committeeGreeting": "Hello Senate Internet & Technology Committee staff,",
+      "committeePurpose": "Sends a copy to the Senate tech committee staff in addition to your district lawmakers.",
+      "phones": "NYC: 718-765-6674 · Albany: 518-455-3250",
+      "links": [
+        {
+          "label": "Official committee page",
+          "url": "https://www.nysenate.gov/committees/internet-and-technology"
+        }
+      ]
+    },
+    {
+      "name": "NYS Senate Labor Committee",
+      "subtitle": "2027 chair not yet named",
+      "links": [
+        {
+          "label": "Official committee page",
+          "url": "https://www.nysenate.gov/committees/labor"
+        }
+      ]
+    },
+    {
+      "name": "Official Street-Level District Lookups",
+      "subtitle": "Check your exact block on the official Senate or Assembly site if your ZIP crosses district lines",
+      "links": [
+        {
+          "label": "Check on the official NY Senate site",
+          "url": "https://www.nysenate.gov/find-my-senator"
+        },
+        {
+          "label": "Check on the official NY Assembly site",
+          "url": "https://nyassembly.gov/mem/search/"
+        }
+      ]
+    }
+  ],
+  "intake": {
+    "mode": "firebase",
+    "zipExamples": "10001 or 14202",
+    "firebaseConfig": "../../ny/human-review-first/firebase-config.js"
+  },
+  "page": {
+    "title": "Human Review First NY",
+    "documentTitle": "Human Review First NY — Labor Ethics",
+    "metaDescription": "Sign the New York petition to stop companies from forcing job applicants to record AI or one-way video interviews just to apply.",
+    "skipLinkText": "Skip to the NY Petition",
+    "mastheadSub": "HUMAN REVIEW FIRST · NY",
+    "mastheadCta": "Sign Petition",
+    "headline": "Stop Companies From Demanding Video Interviews Just to Apply.",
+    "heroLead": "Job hunting already means filling out dozens or hundreds of applications on your own time—late at night, on the couch, or even in the bathtub. Yet some hiring platforms block the Submit button until you record a 20-to-40-minute AI video interview on the spot, and many large employers automatically send one-way video interview links shortly after you apply—before a human has reviewed your resume.",
+    "heroSub": "Employers cite AI resume spam as the reason, then shift early screening onto unpaid job seekers—requiring applicants to perform on camera before anyone on the hiring team has shortlisted them. We are asking New York lawmakers to pass a straightforward standard in the January 2027 session:",
+    "proposalsAriaLabel": "Three-part Human Review First NY proposal",
+    "proposals": [
+      {
+        "title": "Let people apply first (with a narrow performance exception).",
+        "body": "No video or audio interview required just to submit a job or 1099 contractor application—except for roles where on-camera or vocal performance is the core job itself (such as actors, broadcasters, voiceover artists, or on-camera creators). Ordinary remote work, Zoom meetings, or general “communication skills” would not qualify."
+      },
+      {
+        "title": "Require human review before video interviews.",
+        "body": "Prohibit automated mass video-interview requests after submission; limit recorded or AI video interviews to a genuinely shortlisted group of candidates for an active open role."
+      },
+      {
+        "title": "Stop training AI on job interviews.",
+        "body": "Void fine-print clauses that claim AI-training or sublicensing rights over applicant interview recordings, and require deletion within 30 days unless another law requires a restricted copy to be kept."
+      }
+    ]
+  },
+  "formCopy": {
+    "heading": "Sign the NY Petition",
+    "sub": "Tell New York lawmakers to ban mandatory pre-application video interviews. Your name and email are never published. Albany staffers get totals, redacted screenshots, and notes with names removed.",
+    "zipLabel": "New York ZIP code",
+    "zipHint": "5 digits (like 10001 or 14202)",
+    "zipError": "Enter a 5-digit New York ZIP code (like 10001 or 14202).",
+    "nameLabel": "Your name",
+    "nameHint": "Not shown on this site or shared with employers",
+    "nameError": "Enter your name (at least 2 characters) to sign the NY constituent petition.",
+    "emailLabel": "Email (optional)",
+    "emailHint": "Use a personal address, not a work one — for NY bill updates only, never sold or published",
+    "emailError": "Enter a valid email address like you@example.com, or leave it blank.",
+    "companyLabel": "Company that required a video (optional)",
+    "companyPlaceholder": "Optional — select a company",
+    "companyLetterLine": "I ran into a required video interview myself when I applied with {{company}}.",
+    "companyOtherLabel": "Which company? (optional)",
+    "screenshotLabel": "Add a screenshot (optional)",
+    "screenshotWhy": "Redacted screenshots of blocked Submit buttons or automated video-interview emails give Albany legislative offices concrete proof alongside district totals.",
+    "screenshotHint": "PNG, JPG, or WebP up to 8 MB. Crop out your name, email, applicant IDs and open tabs.",
+    "screenshotError": "Choose a PNG, JPG, or WebP image under 8 MB.",
+    "noteLabel": "Anything else you want NY lawmakers to know? (optional)",
+    "submitLabel": "Sign the NY Petition",
+    "receiptHeading": "You're on the NY Petition",
+    "receiptStatusFlag": "Signature saved; email not sent yet.",
+    "receiptEmailCta": "Email Your NY Lawmakers",
+    "staticHeading": "Email Your NY Lawmakers",
+    "staticSub": "Nothing you type here is stored on our server. Enter your New York ZIP code to match your lawmakers and prepare a draft to open in your email app or webmail service.",
+    "staticZipLabel": "New York ZIP code",
+    "staticZipHint": "5 digits (like 10001 or 14202) — matched in your browser",
+    "staticNameLabel": "Your name (optional, for the email signature)",
+    "staticSubmitLabel": "Find My Lawmakers & Email"
+  },
+  "evidenceSectionOverride": {
+    "heading": "Who Does This & What Their Fine Print Says",
+    "lead": "Pre-application AI interviews and automated one-way video screens already appear across remote contractor platforms and high-volume corporate hiring.",
+    "sourcesReadDate": "December 11, 2026",
+    "note": "Note: Summaries reflect publicly available terms and candidate documentation as of December 2026. Hiring workflows and legal terms vary by role and are subject to change; if any company updates its policy, we will update this table."
+  },
+  "contacts": {
+    "navLabel": "Email Lawmakers",
+    "heading": "Email Your NY Lawmakers (Jan 2027 Session)",
+    "intro": "New York's legislative session opens in January 2027. Enter your 5-digit NY ZIP code to match your State Senator and Assemblymember, confirm who receives your email, and open your draft in your preferred email service.",
+    "lookupLabel": "Your NY Lawmakers by ZIP",
+    "emptyPrompt": "Your State Senator and Assemblymember appear here once you enter a NY ZIP code.",
+    "defaultEmail": "gonzalez@nysenate.gov",
+    "defaultSubject": "Constituent request (Jan 2027): Restrict mandatory pre-application video interviews",
+    "defaultBody": "Hello,\n\nI'm a New York State resident writing to ask your office to support legislation in January 2027 curbing mandatory pre-application and mass-triggered video interviews.\n\nToo many hiring platforms and employers require 20-to-40-minute AI or one-way video interviews just to apply, or send automated video links before a human reviews a resume. That shifts heavy unpaid screening work onto job seekers, and some fine print claims perpetual AI-training rights over recordings.\n\nNew York should pass a \"Human Review First\" rule for W-2 jobs and 1099 platforms:\n1. Let people apply first—no video or audio interview required just to apply (narrow exception only for core on-camera or vocal performance roles).\n2. Require individualized human review before recorded or AI video interviews, limited to shortlisted candidates for an active open role.\n3. Void fine-print AI-training or sublicensing clauses on interview recordings, with deletion within 30 days unless another law requires a restricted copy to be kept.\n\nThanks.",
+    "shortLabel": "Short request",
+    "shortDescription": "Concise support email with no meeting request.",
+    "detailedLabel": "Detailed policy + meeting request",
+    "detailedDescription": "Includes company fine print, Local Law 144 gaps, and a 15-minute staff briefing offer."
+  },
+  "letterPresets": {
+    "short": {
+      "id": "short",
+      "label": "Short request",
+      "subject": "Constituent request (Jan 2027): Restrict mandatory pre-application video interviews",
+      "openerWithLocation": "I live in {{location}} and I'm writing to ask your office to support legislation in January 2027 curbing mandatory pre-application and mass-triggered video interviews.",
+      "openerWithoutLocation": "I'm a New York State resident writing to ask your office to support legislation in January 2027 curbing mandatory pre-application and mass-triggered video interviews.",
+      "middle": "Too many hiring platforms and employers require 20-to-40-minute AI or one-way video interviews just to apply, or send automated video links before a human reviews a resume. That shifts heavy unpaid screening work onto job seekers, and some fine print claims perpetual AI-training rights over recordings.\n\nNew York should pass a \"Human Review First\" rule for W-2 jobs and 1099 platforms:\n1. Let people apply first—no video or audio interview required just to apply (narrow exception only for core on-camera or vocal performance roles).\n2. Require individualized human review before recorded or AI video interviews, limited to shortlisted candidates for an active open role.\n3. Void fine-print AI-training or sublicensing clauses on interview recordings, with deletion within 30 days unless another law requires a restricted copy to be kept.",
+      "signoff": "Thanks"
+    },
+    "detailed": {
+      "id": "detailed",
+      "label": "Detailed policy + meeting request",
+      "subject": "Constituent request (Jan 2027): Restrict mandatory pre-application video interviews",
+      "openerWithLocation": "I live in {{location}} and I'm writing to ask your office to support legislation in January 2027 curbing mandatory pre-application and mass-triggered video interviews.",
+      "openerWithoutLocation": "I'm a New York State resident writing to ask your office to support legislation in January 2027 curbing mandatory pre-application and mass-triggered video interviews.",
+      "middle": "Some remote hiring platforms (such as Mercor and Alignerr) require applicants to complete a 20-to-40-minute AI video interview before human review or even before submitting an application, and large employers frequently send automated one-way video interview links to broad pools of applicants before a recruiter reviews their resume. This shifts heavy unpaid screening work onto job seekers who already submit dozens or hundreds of applications—and in some cases the fine print goes further. Alignerr's Terms of Use claim a perpetual, sublicensable right to use interview recordings to train AI; Section 3 of Mercor's Terms of Service grants a similar license over user content generally. NYC Local Law 144 requires bias audits and notice when software scores candidates for New York City jobs, but it does not restrict upfront video interviews, never mentions independent contractors, and does not reach jobs with no New York City tie.\n\nNew York should pass a straightforward \"Human Review First\" rule covering both W-2 employers and 1099 platforms recruiting NY residents:\n1. Let people apply first—no video or audio interview required to submit an application, with a narrow exception only for roles where on-camera or vocal performance is the core work itself (such as acting, broadcasting, voiceover, or on-camera creator roles—not ordinary remote work or Zoom meetings).\n2. Require individualized human review before requesting recorded or AI video interviews, limited to shortlisted candidates for an active open role.\n3. Void fine-print clauses that claim AI-training or sublicensing rights over applicant interview recordings, and require deletion within 30 days unless another law requires a restricted copy to be kept.\n\nCould I schedule 15 minutes with your Legislative Director to share examples from New York job seekers?",
+      "signoff": "Thanks"
+    }
+  },
+  "privacy": {
+    "lastUpdated": "December 2026",
+    "deletionDate": "December 31, 2027",
+    "contactEmail": "privacy@laborethics.org",
+    "emailPurpose": "We use it only to send you updates on this bill. Reply “stop” to any update and we will take you off the list."
+  }
+}

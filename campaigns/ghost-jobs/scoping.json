@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "slug": "ghost-jobs",
+  "stage": "scoping",
+  "title": "Ghost Jobs & Auto-Reposted Listings",
+  "headline": "Curb Indefinite & Auto-Reposted Job Listings With No Active Hire.",
+  "summary": "Early statutory research into listings kept open or auto-reposted for months without active hiring, tracking New York bill S8877 / A6292A and evaluating verification guardrails that respect genuine hard-to-fill roles.",
+  "license": "CC0-1.0",
+  "lastVerified": "2026-12-13",
+  "targetScope": "Initial statutory research focused on New York (monitoring S8877 / A6292A) and portable multi-state disclosure rules.",
+  "openQuestions": [
+    "How to distinguish abandoned or resume-harvesting listings from bona fide specialized searches taking longer than 45–60 days?",
+    "What executive action occurs on NY S8877 / A6292A, and which 1099 or Bucket #3 loopholes remain afterward?",
+    "Should the employer threshold target 15+ employees, 25+ employees, or 10+ employees plus 1099 contractor platforms?",
+    "What primary-source evidence (reposted dates, layoff overlaps, same-week rejection + repost) is easiest for applicants to submit?"
+  ],
+  "sources": [
+    {
+      "label": "NY State Senate Bill S8877 (2025–2026)",
+      "url": "https://www.nysenate.gov/legislation/bills/2025/S8877",
+      "readDate": "2026-12-13"
+    }
+  ],
+  "community": {
+    "repoUrl": "https://github.com/laborethics/campaigns",
+    "folderPath": "campaigns/ghost-jobs",
+    "discussionUrl": "https://github.com/laborethics/campaigns/discussions",
+    "issuesUrl": "https://github.com/laborethics/campaigns/issues?q=is%3Aopen+label%3Aghost-jobs"
+  }
+}

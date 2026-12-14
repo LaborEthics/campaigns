@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Open Questions & General Discussion
+    url: https://github.com/laborethics/campaigns/discussions
+    about: Discuss draft proposals, share hiring experiences, or ask policy questions before filing a formal proposal.
+  - name: Volunteer to Help Launch Your U.S. State
+    url: https://laborethics.org/volunteer/
+    about: Sign up on laborethics.org/volunteer/ to connect with co-leads in your state.

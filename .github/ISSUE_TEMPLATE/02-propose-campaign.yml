@@ -1,0 +1,62 @@
+name: Propose a New Campaign Brief
+description: Pitch a concrete hiring or workplace issue with asks for state lawmakers, a good-faith exception, and primary sources.
+title: "[Proposal] "
+labels: ["proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Labor Ethics **proposes** practical standards to state lawmakers—we do not write statutory bill text. Every proposal needs concrete worker harm, a workable good-faith exception, and at least one primary `https://` source.
+  - type: input
+    id: title_plain
+    attributes:
+      label: Plain-language issue title
+      placeholder: "e.g., Require upfront disclosure of unpaid take-home assignments"
+    validations:
+      required: true
+  - type: textarea
+    id: harm
+    attributes:
+      label: Concrete worker / job-seeker harm
+      description: Describe the unpaid labor, deception, or barrier job seekers face in practice.
+    validations:
+      required: true
+  - type: dropdown
+    id: worker_scope
+    attributes:
+      label: Worker scope
+      options:
+        - W-2 employees and job applicants
+        - 1099 independent contractors
+        - Both W-2 applicants and 1099 contractors
+    validations:
+      required: true
+  - type: textarea
+    id: asks
+    attributes:
+      label: 2–4 concrete asks for state lawmakers
+      description: Describe what lawmakers should require or prohibit (plain English — do not write bill text).
+    validations:
+      required: true
+  - type: textarea
+    id: carveout
+    attributes:
+      label: Mandatory good-faith exception / carve-out
+      description: What narrow, legitimate hiring cases must be exempted so the proposal is realistic and workable?
+      placeholder: "e.g., Narrow exception where..."
+    validations:
+      required: true
+  - type: textarea
+    id: law_gap
+    attributes:
+      label: Existing state law gap + official https:// source
+      description: Cite the closest existing state law or pending bill (`https://` official legislature or agency link) and explain what gap remains.
+    validations:
+      required: true
+  - type: textarea
+    id: receipts
+    attributes:
+      label: Primary-source company or platform receipts (https:// URLs)
+      description: At least one dated `https://` link to company fine print, public postings, or agency records (never `linkedin.com/in/`).
+    validations:
+      required: true

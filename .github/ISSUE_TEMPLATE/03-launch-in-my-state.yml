@@ -1,0 +1,51 @@
+name: Launch an Approved Brief in My State
+description: Localize a "ready" campaign brief for a U.S. state (US-XX) by verifying your state's law gap and lawmaker directory.
+title: "[State Launch] "
+labels: ["state-launch"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to coordinate launching a **`ready`** brief in your U.S. state. Labor Ethics hosts the static pages centrally—state teams do not need to run web servers.
+  - type: dropdown
+    id: campaign
+    attributes:
+      label: Approved campaign brief to localize
+      options:
+        - Human Review First
+        - Honest Pay Ranges (once promoted to ready)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: Two-letter U.S. state code (US-XX)
+      placeholder: "e.g., US-OH"
+    validations:
+      required: true
+  - type: textarea
+    id: statute_check
+    attributes:
+      label: State statute check (official .gov https:// URL required)
+      description: Confirm whether your state already has a statute covering this issue and paste an official state legislature `.gov` `https://` link.
+    validations:
+      required: true
+  - type: dropdown
+    id: intake_mode
+    attributes:
+      label: Supporter intake preference
+      description: Most chapters launch in `static` mode first (zero database, zero personal data stored — browser ZIP-to-lawmaker email only).
+      options:
+        - static (Recommended default — zero database, zero PII)
+        - firebase (State team will run and maintain its own Firebase project)
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Launch preparation checklist
+      options:
+        - label: "I signed up or connected with local co-leads at https://laborethics.org/volunteer/"
+        - label: "I reviewed AGENTS.md here for writing campaigns/<slug>/states/us-<st>.json"
+        - label: "I reviewed regions/AGENTS.md in laborethics/platform for verifying regions/us-<st>.config.json"
