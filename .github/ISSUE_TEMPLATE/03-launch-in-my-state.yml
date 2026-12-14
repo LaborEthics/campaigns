@@ -48,4 +48,4 @@ body:
       options:
         - label: "I signed up or connected with local co-leads at https://laborethics.org/volunteer/"
         - label: "I reviewed AGENTS.md here for writing campaigns/<slug>/states/us-<st>.json"
-        - label: "I reviewed regions/AGENTS.md in laborethics/platform for verifying regions/us-<st>.config.json"
+        - label: "I reviewed regions/AGENTS.md in laborethics/LaborEthics for verifying regions/us-<st>.config.json"

@@ -2,7 +2,7 @@
 
 Welcome to the community research and campaign-drafting repository for **Labor Ethics** ([laborethics.org](https://laborethics.org/)).
 
-**No coding is required to contribute here.** This repository holds plain-English research dossiers, primary-source evidence, and structured policy briefs. Website code, lawmaker ZIP directories, and hosting live separately in [`laborethics/platform`](https://github.com/laborethics/platform).
+**No coding is required to contribute here.** This repository holds plain-English research dossiers, primary-source evidence, and structured policy briefs. Website code, lawmaker ZIP directories, and hosting live separately in [`laborethics/LaborEthics`](https://github.com/laborethics/LaborEthics).
 
 ---
 
@@ -40,7 +40,7 @@ Opening this repository in Cursor, Antigravity, Claude Code, Codex, or GitHub Co
 2. **Scoping (`scoping.json`)** — Early research, statutory tracking, and open questions gathered in `campaigns/<slug>/`.
 3. **Draft (`campaign.json`, `stage: "draft"`)** — Structured asks, primary-source evidence, and target states open for volunteer collaboration.
 4. **Ready (`campaign.json`, `stage: "ready"`)** — Open questions settled; ready for U.S. state volunteers to localize in `states/us-<st>.json`.
-5. **State Live (`states/us-<st>.json`, `rolloutStatus: "live"`)** — Paired with a verified lawmaker directory in `laborethics/platform` and compiled onto `laborethics.org`.
+5. **State Live (`states/us-<st>.json`, `rolloutStatus: "live"`)** — Paired with a verified lawmaker directory in `laborethics/LaborEthics` and compiled onto `<state>.laborethics.org` / `laborethics.org`.
 
 ---
 

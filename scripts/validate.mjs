@@ -413,7 +413,7 @@ export function checkStateOverlay(overlay) {
 
   const c = makeProblemCollector();
   if (has(overlay, 'hubUrl')) {
-    c.add('hubUrl is forbidden in states/*.json (routing is controlled centrally in laborethics/platform)');
+    c.add('hubUrl is forbidden in states/*.json (routing is controlled centrally in laborethics/LaborEthics)');
   }
   if (!(typeof overlay.campaignSlug === 'string' && SLUG.test(overlay.campaignSlug))) {
     c.add('campaignSlug must be lowercase letters, digits, and hyphens');

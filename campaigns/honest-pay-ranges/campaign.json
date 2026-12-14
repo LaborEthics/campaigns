@@ -58,7 +58,7 @@
     "promotionChecklist": [
       "Settle the open policy guardrails (spread cap vs. single-level rule, equity disclosure detail, and employer-size threshold) with contributing volunteers.",
       "Verify the target state's existing wage-disclosure statutes and pending bills against live official legislature sources.",
-      "Build and hand-verify the target state's Region Pack in laborethics/platform and update its research status from preliminary to verified.",
+      "Build and hand-verify the target state's Region Pack in laborethics/LaborEthics and update its research status from preliminary to verified.",
       "Re-verify all https:// sources in campaign.json, update lastVerified, remove the draft block, and promote stage to \"ready\" (status \"active\")."
     ]
   },

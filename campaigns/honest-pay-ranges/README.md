@@ -47,4 +47,4 @@ These exact questions live in `draft.openQuestions` inside [`campaign.json`](./c
   node scripts/validate.mjs
   ```
 - **Join a state team or propose edits:** Sign up at [laborethics.org/volunteer/](https://laborethics.org/volunteer/) or open a pull request updating [`campaign.json`](./campaign.json) and [`RESEARCH.md`](./RESEARCH.md) with primary-source `https://` citations.
-- **Promotion gates (`draft.promotionChecklist`):** A campaign stays `draft` until volunteers settle the open policy questions, verify the target state's laws and Region Pack in `laborethics/platform` against live official sources, re-check all `https://` URLs, remove the `draft` block, and promote `stage` to `"ready"` (`status: "active"`).
+- **Promotion gates (`draft.promotionChecklist`):** A campaign stays `draft` until volunteers settle the open policy questions, verify the target state's laws and Region Pack in `laborethics/LaborEthics` against live official sources, re-check all `https://` URLs, remove the `draft` block, and promote `stage` to `"ready"` (`status: "active"`).
