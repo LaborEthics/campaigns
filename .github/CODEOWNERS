@@ -7,6 +7,11 @@
 /AGENTS.md contact@laborethics.org
 /LICENSE contact@laborethics.org
 
-# Per-state chapter overlays (add one line per onboarded state team):
-# /campaigns/human-review-first/states/us-oh.json @oh-lead-1 @oh-policy-lead
-# /campaigns/*/states/us-ca.json @ca-lead-1 @ca-policy-lead
+# Per-state chapter overlays (add one line per onboarded state team). Reference organization teams,
+# not personal handles, so chapter rosters are not published in this file (decisions/README.md).
+# Teams named here must be visible in the organization and have write access to this repository.
+# /campaigns/*/states/us-oh.json @laborethics/chapter-us-oh @laborethics/policy-reviewers
+# /campaigns/*/states/us-ca.json @laborethics/chapter-us-ca @laborethics/policy-reviewers
+#
+# Decision records and governance changes
+/decisions/ contact@laborethics.org

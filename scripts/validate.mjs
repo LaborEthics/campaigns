@@ -193,6 +193,21 @@ function makeProblemCollector() {
     if (has(community, 'issuesUrl') && !safeHttpsUrl(community.issuesUrl)) {
       add(`${where}.issuesUrl must be a valid https:// URL`);
     }
+    // Optional GitHub Discussion thread numbers (decisions/README.md): the campaign's main thread
+    // and one thread per open question, in the same order (null when a question has no thread yet).
+    const isThread = (v) => Number.isInteger(v) && v > 0 && v < 1e7;
+    if (has(community, 'discussionNumber') && !isThread(community.discussionNumber)) {
+      add(`${where}.discussionNumber must be a positive whole number`);
+    }
+    if (has(community, 'openQuestionDiscussions')) {
+      if (!Array.isArray(community.openQuestionDiscussions)) {
+        add(`${where}.openQuestionDiscussions must be a list of positive whole numbers (or null)`);
+      } else {
+        community.openQuestionDiscussions.forEach((v, i) => {
+          if (v !== null && !isThread(v)) add(`${where}.openQuestionDiscussions[${i}] must be a positive whole number or null`);
+        });
+      }
+    }
   };
   return {
     problems,

@@ -4,7 +4,7 @@ Every campaign in this repository lives in its own folder under `campaigns/<slug
 
 | Folder | Stage | Contents |
 | :--- | :--- | :--- |
-| **[`human-review-first/`](./human-review-first/campaign.json)** | **Ready** (`US-NY` Live) | [`campaign.json`](./human-review-first/campaign.json) (`stage: "ready"`, `status: "active"`) + [`RESEARCH.md`](./human-review-first/RESEARCH.md) + [`states/us-ny.json`](./human-review-first/states/us-ny.json) |
+| **[`human-review-first/`](./human-review-first/campaign.json)** | **Ready** (`US-NY` Live) | [`campaign.json`](./human-review-first/campaign.json) (`stage: "ready"`, `status: "active"`) + [`README.md`](./human-review-first/README.md) + [`RESEARCH.md`](./human-review-first/RESEARCH.md) + [`states/us-ny.json`](./human-review-first/states/us-ny.json) |
 | **[`honest-pay-ranges/`](./honest-pay-ranges/campaign.json)** | **Draft** | [`campaign.json`](./honest-pay-ranges/campaign.json) (`stage: "draft"`, `status: "draft"`, `US-NY` excluded w/ source) + [`README.md`](./honest-pay-ranges/README.md) + [`RESEARCH.md`](./honest-pay-ranges/RESEARCH.md) |
 | **[`ghost-jobs/`](./ghost-jobs/scoping.json)** | **Scoping** | [`scoping.json`](./ghost-jobs/scoping.json) (`stage: "scoping"`, NY `S8877` / `A6292A` source + open questions) + [`README.md`](./ghost-jobs/README.md) + [`RESEARCH.md`](./ghost-jobs/RESEARCH.md) |
 
@@ -19,6 +19,23 @@ A **Campaign Pack** (`campaign.json`) separates *what a campaign is asking for* 
 3. **Draft (`campaign.json`, `stage: "draft"`):** Structured policy asks, primary-source evidence, `targeting` exclusions, and `draft.openQuestions` open for volunteer collaboration.
 4. **Ready (`campaign.json`, `stage: "ready"`):** Open questions settled and `draft` metadata removed; ready for U.S. state volunteer teams to localize.
 5. **State Verifying / Live (`states/us-<st>.json`):** A concise per-state overlay verifying the state's existing statutory gap (`rolloutStatus: "verifying"` → `"live"` once the state's lawmaker directory in `laborethics/LaborEthics` and co-leads are verified).
+
+### Who approves each move (proposed)
+
+Each change carries a decision label that sets how much review it needs: corrections (`decision:correction`), new scoping briefs (`decision:scoping`), scoping → draft (`decision:draft`), state launches (`decision:state-launch`), draft → ready national promotion (`decision:promotion`, a 14-day final comment period with one position per active state chapter), pauses (`decision:pause`), and governance changes (`decision:governance`). See [`decisions/README.md`](../decisions/README.md) for the process and record template, and `docs/PARTICIPATION.md` in `laborethics/LaborEthics` for the full plan. This process is proposed and not yet enforced by CI.
+
+### Linking a campaign to its discussion threads (optional)
+
+Once a maintainer opens a campaign's thread in the **Campaign Dossiers** Discussion category and one thread per open question in **Open Questions**, add their numbers to the pack so the public brief page links to the exact threads:
+
+```json
+"community": {
+  "discussionNumber": 42,
+  "openQuestionDiscussions": [43, 44, null]
+}
+```
+
+`openQuestionDiscussions[i]` matches the i-th open question; use `null` for a question without a thread yet. Never list more numbers than open questions.
 
 ---
 
