@@ -20,10 +20,10 @@ At the same time, real-world experience in New York and other early states expos
 
 ## 2. Draft Policy Pillars (in `campaign.json`)
 
-1. **Real "upon hire" base pay ranges:** Minimum and maximum base salary or hourly wage reasonably expected on day one for public, internal, promotion, and remote roles—no open-ended `"$60k+"` or `"up to $120k"` placeholders.
+1. **Real "upon hire" base pay ranges:** Minimum and maximum base salary or hourly wage reasonably expected on day one for public, internal, promotion, and remote roles—no open-ended `"$60k+"` or `"up to $120k"` placeholders, while allowing 100% commission-only roles to state commission-only pay clearly.
 2. **Curb absurdly wide spreads:** Require single-level (or per-level) ranges backed by an objective width guardrail (such as Ontario's `CAD $50,000` spread cap—without Ontario's loophole that exempts postings ending above `CAD $200,000` from pay disclosure—or a statutory percentage ceiling).
-3. **Separate base cash from equity, bonuses, and commissions:** Require plain-English disclosure of benefits and non-base compensation (including startup stock options, RSUs, profit-sharing, bonuses, and commissions) labeled separately from guaranteed base pay.
-4. **Keep ranges intact on job boards & enforce compliance:** Prevent third-party aggregators from stripping pay ranges when scraping/reposting, protect applicants from retaliation, and back enforcement with real agency penalties rather than `$0` cure-only warnings.
+3. **Separate base cash from equity, bonuses, and commissions:** Require plain-English disclosure of benefits and non-base compensation (including startup stock options, RSUs, profit-sharing, bonuses, and commissions) labeled separately from guaranteed base pay, without forcing early-stage private startups to publish confidential cap-table valuations.
+4. **Keep ranges intact on job boards & enforce compliance:** Require third-party aggregators and recruiters to preserve employer-provided pay ranges intact when scraping/reposting (without fining employers for unauthorized scrapes), protect applicants from retaliation, and back enforcement with real agency penalties rather than `$0` cure-only warnings.
 
 ---
 
@@ -34,7 +34,7 @@ These exact questions live in `draft.openQuestions` inside [`campaign.json`](./c
 1. **Range-width guardrail:** Fixed dollar cap (Ontario's `$50,000` model, without Ontario's `>$200,000` pay-disclosure exemption loophole), percentage cap from minimum/midpoint (the `+/- 10%` proposal originally introduced in California `SB 642`), or a single-job-level rule—which is most defensible and passable in target states?
 2. **Startup equity & variable pay:** Should startups disclose only instrument type + whether equity is offered (options, RSUs, profit-sharing), or also target share/value estimates—without exposing private cap tables?
 3. **Employer threshold & 1099 scope:** Should the proposal target `4+` (NY), `10+` (NJ), `15+` (CA/WA/IL), or `25+` (MA/ON) employees, and should `1099` contractor postings be covered (as NYC's Human Rights Law already covers independent contractors, whereas NY State's `Labor Law § 194-b` does not)?
-4. **First target states:** Which states without job-posting pay-range laws (e.g., PA, MI, VA, OH, NC, TX, FL) have local volunteers ready to verify state statutes and build a Region Pack?
+4. **First target states:** `US-NY`, `US-CA`, `US-CO`, and `US-WA` are already marked `excluded` in `targeting.states` with `.gov` citations. Volunteers should verify official `.gov` statutes for remaining enacted states (e.g., HI, DC, MD, IL, MN, MA, NJ, VT, ME, DE) and identify target states (e.g., PA, MI, VA, OH, NC, TX, FL) ready to verify lawmaker directories.
 5. **Future NY follow-on:** Should a separate NY amendment pack target wide ranges and equity/bonus clarity under `Labor Law § 194-b`?
 
 ---

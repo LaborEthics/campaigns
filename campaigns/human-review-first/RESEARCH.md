@@ -1,5 +1,5 @@
-# Ending Mandatory Pre-Application Video Interviews in New York
-*Notes, ToS evidence, and legislative action plan — New York State, December 2026*
+# Human Review First — Research Dossier
+*Primary-source Terms of Service evidence, statutory gaps, and New York chapter notes (`states/us-ny.json`), December 2026*
 
 ---
 
@@ -7,11 +7,11 @@
 
 Job hunting today already means filling out hundreds of applications on your own time—late at night, on the couch, in sweatpants, or literally in the bathtub. Lately, companies have started blocking the "Submit" button itself unless you stop, get camera-ready, and record a 20-to-40-minute video interview on the spot.
 
-Employers blame AI resume spam for this, which gets the ethics completely backward. Companies don't get to complain about AI and then shift the cost of early screening onto an exhausted, unemployed workforce. Forcing a 30-minute webcam bot in front of the Submit button isn't a technical necessity—it's a dark pattern. When a platform makes applicants record a video interview just to apply, and then uses AI again to grade those videos, the employer has little **skin in the game**: applicants perform on camera before anyone on the hiring team has shortlisted them, and the unpaid hours land on job seekers.
+Employers cite AI resume spam as the reason, which shifts the burden in the wrong direction. Companies should not respond to resume automation by pushing unpaid initial screening onto an exhausted, unemployed workforce. Requiring a 30-minute webcam screen in front of the Submit button shifts screening costs onto applicants before anyone on the hiring team has shortlisted them—and when platforms also use AI to grade those recordings, the employer carries little skin in the game while unpaid hours land on job seekers.
 
 ---
 
-## Smoking Gun: What Their Terms of Service Actually Claim
+## Documented Terms of Service & Privacy Clauses
 
 The data-rights claims below are written directly into the companies' own legal fine print. While **time theft** is our main Labor Law issue, this ToS language gives lawmakers and the NY Attorney General exact text to act on:
 
@@ -28,15 +28,15 @@ The data-rights claims below are written directly into the companies' own legal 
 
 ## Who Is Doing This?
 
-The four remote AI-training and contractor platforms confirmed across Reddit (`r/outlier_ai`, `r/micro1_ai`) and platform docs to push upfront AI or timed webcam interviews:
+The four remote AI-training and contractor platforms documented in public platform help pages and legal terms (paired with unverified community reports from Reddit forums such as `r/outlier_ai` and `r/micro1_ai`) to use upfront AI or timed webcam screens:
 1. **Mercor** (~20-minute live AI-voice video interview based on your résumé and the job description, blocking application submission / initial consideration).
 2. **Alignerr / Labelbox** (camera-on "Zara" AI video interview for some jobs; the help center says the interview is marked "Failed" if the camera is not enabled).
 3. **Micro1** (20–40 minute proctored "Zara" AI video interview during initial vetting; technical assessments also record your screen).
 4. **Outlier (Scale AI)** (30 to 90 minutes of onboarding with skill screenings and identity verification before paid project work; its Aether projects add a roughly 20-minute online interview with camera, microphone, and screen sharing).
 
-*Intentionally excluded from the public petition list to avoid overstating claims:*
-- **Handshake AI:** Reddit reports (`r/joinhandshakeai`) indicate Handshake AI's video step is a ~15-second manually reviewed clip for identity/location verification rather than a 20–40 minute AI job interview.
-- **Turing (`turing.com` / `turing.ai`):** Reddit discussions (`r/remotework`, `r/jobs`) show Turing relies mainly on timed coding/MCQ tests, using adaptive ~25-minute AI video interviews only on select tracks—too mixed to name as a universal practice upfront (applicants who encounter one can enter "Turing" under "Other company").
+*Intentionally excluded from `campaign.json` based on unverified community reports to avoid overstating claims:*
+- **Handshake AI:** Unverified Reddit reports (`r/joinhandshakeai`) indicate Handshake AI's video step is a ~15-second manually reviewed clip for identity/location verification rather than a 20–40 minute AI job interview.
+- **Turing (`turing.com` / `turing.ai`):** Unverified Reddit discussions (`r/remotework`, `r/jobs`) suggest Turing relies mainly on timed coding/MCQ tests, using adaptive ~25-minute AI video interviews only on select tracks—too mixed to name as a universal practice upfront (applicants who encounter one can enter "Turing" under "Other company").
 
 On the traditional corporate side, major employers frequently use one-way video platforms (**HireVue, Spark Hire, VidCruiter**) to send automated 15–30 minute recorded video links to broad applicant pools before a live conversation with a recruiter.
 
@@ -67,7 +67,7 @@ Albany's new two-year legislative session opens **January 2027**—staffers are 
 3. **Senate Labor Committee chair (2027–28: not yet named)**
    - The 2026 chair, Sen. Jessica Ramos, leaves office December 31, 2026. Add the new chair once the 2027 committee assignments are announced (`https://www.nysenate.gov/committees/labor`).
 4. **NY Attorney General Letitia James (Labor Bureau & Internet/Tech Bureau)**
-   - File an online deceptive-practices complaint attaching Alignerr's and Mercor's ToS clauses: forcing NY job seekers into unpaid 30-minute video interviews for vague openings, while Alignerr's terms claim a perpetual, sublicensable right to use interview recordings to train AI and Mercor's grant a similar license over user content generally.
+   - File an online deceptive-practices complaint attaching Alignerr's and Mercor's Terms clauses: forcing NY job seekers into unpaid 30-minute video interviews for vague openings, while Alignerr's terms claim a perpetual, sublicensable right to use interview recordings to train AI and Section 3.1 of Mercor's Terms of Service grants a perpetual, sublicensable license over user content generally for purposes that include training models (noting separately that Mercor's help pages state interview recordings are used only for internal recommendation models).
 
 ---
 
@@ -87,7 +87,7 @@ Skip generic click petitions—Albany offices ignore unverified online clicks. I
 >
 > Hiring platforms such as **Mercor** and **Alignerr** block job seekers from submitting applications or receiving initial consideration unless they record a 20-to-40-minute AI video interview upfront. Platforms like **Micro1** and **Outlier (Scale AI)** also use upfront AI or timed webcam screens, and large employers frequently send automated one-way video interview links (such as HireVue) to broad pools of applicants before a recruiter reviews their resume.
 >
-> Companies are shifting early screening onto an already exhausted unemployed workforce—asking applicants to perform on camera before anyone on the hiring team has shortlisted them, then using AI to grade the recordings. Worse, the fine print often turns job hunting into free data harvesting: Alignerr's Terms of Use make applicants grant an *"unlimited, irrevocable... sublicenseable through multiple tiers, perpetual right"* to use their interview video, voice, and likeness *"to train or improve artificial intelligence technology,"* and Section 3.1 of Mercor's Terms of Service grants a perpetual, sublicensable, royalty-free license over user content generally, for purposes that include *"training models."* NYC's Local Law 144 does not solve this: it never mentions independent contractors and does not reach jobs with no New York City tie.
+> Companies are shifting early screening onto an already exhausted unemployed workforce—asking applicants to perform on camera before anyone on the hiring team has shortlisted them, then using AI to grade the recordings. Worse, the fine print often turns job hunting into free data harvesting: Alignerr's Terms of Use grant an *"unlimited, irrevocable, worldwide, royalty-free, sublicenseable through multiple tiers, perpetual right"* over interview video, audio, and likeness, and a separate sentence adds the right to use the interview *"to train or improve artificial intelligence technology."* Section 3.1 of Mercor's Terms of Service grants a perpetual, sublicensable, royalty-free license over user content generally for purposes that include *"training models,"* though Mercor's help pages say interview recordings are used only for internal recommendation models. NYC's Local Law 144 does not solve this: it never mentions independent contractors and does not reach jobs with no New York City tie.
 >
 > New York Labor Law can set a clean **"Human Review First"** standard covering both W-2 employers and 1099 platforms recruiting NY residents:
 > 1. **No video or audio interview required to submit an application** (with a narrow exception only where on-camera or vocal performance is the core work itself, such as acting, broadcasting, voiceover, or on-camera creator roles—not ordinary remote work or Zoom meetings).

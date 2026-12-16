@@ -77,6 +77,16 @@ Legislative counsel dismiss proposals that accidentally outlaw legitimate work o
 
 ## 4. Step-by-Step Role Workflows & Complete Schemas
 
+### Reference Formula: Follow Our First Campaigns
+
+Every campaign folder under `campaigns/<slug>/` follows a uniform structure (`README.md`, `RESEARCH.md`, and `campaign.json` or `scoping.json`, plus `states/us-<st>.json` once localized). When authoring a new proposal or checking conventions, follow these three reference folders directly:
+
+- **`campaigns/human-review-first/`** — **Reference `ready` + Live State campaign.** Study this for company Terms-of-Service evidence rows, unbroken verbatim quotes (zero ellipses `...`), side-by-side countervailing Help Center disclosures, a narrow good-faith job-type carve-out, and a sourced `states/us-ny.json` overlay (`loophole.sources`).
+- **`campaigns/honest-pay-ranges/`** — **Reference `draft` Multi-State campaign.** Study this for comparative statutory evidence rows, `.gov`-sourced `targeting.states` exclusions (`US-CA`, `US-CO`, `US-NY`, `US-WA`), `draft.openQuestions` + `draft.promotionChecklist`, good-faith employer carve-outs (commission-only pay, private startup cap tables, unauthorized third-party scrapes), and per-option `companyOptions[].letterLine` phrasing.
+- **`campaigns/ghost-jobs/`** — **Reference `scoping` campaign.** Study this for `scoping.json` + `RESEARCH.md` while tracking pending legislation before drafting `proposals[]` and `letter`.
+
+---
+
 ### Workflow A — Format a Primary-Source Receipt (Zero Git / Zero Code)
 When helping a worker or researcher submit evidence via GitHub Issue Form **`01-share-receipt.yml`**:
 1. Confirm the `https://` URL is publicly accessible without login/clickwrap and is not a `linkedin.com/in/` profile.

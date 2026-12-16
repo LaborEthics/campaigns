@@ -29,7 +29,7 @@ New York's statewide and city pay-transparency laws show both what advocacy can 
 
 ---
 
-## 2. Two Flaws Exposed in Practice
+## 2. Three Flaws Exposed in Practice
 
 1. **Absurdly wide ranges (e.g., `$80,000–$270,000`) under undefined "good faith" rules:**
    - While NYSDOL Fact Sheet `P687` instructs employers to post separate ranges per seniority level or location, neither NY `Labor Law § 194-b` nor NYC `Admin. Code § 8-107(32)` sets a numeric cap on single-role range width. Employers can still post overly wide bands—forcing applicants to sit through multiple interviews before learning the real hiring band is near the bottom.
@@ -57,7 +57,7 @@ Every model below is backed by an official `https://` primary source cited in [`
 
 ## 4. U.S. State Landscape (Target States vs. Existing Laws)
 
-> **Unverified outside NY/CA/CO/WA:** The multi-state counts and non-NY summaries below are working research leads compiled in December 2026 and **have not yet been hand-verified against every state's official legislature code**. Verify the target state's live statute before promoting this campaign to `active` in any state.
+> **Unverified outside NY/CA/CO/WA:** The multi-state counts and non-NY summaries below are working research leads compiled in December 2026 and **have not yet been hand-verified against every state's official legislature code**. Verify the target state's live statute before promoting this campaign to `stage: "ready"` and adding a `states/us-<st>.json` overlay.
 
 ### Jurisdictions Reported with Enacted Job-Posting Pay-Range Laws (Late 2026)
 - **Active in postings:** Colorado, California, New York, Washington, Hawaii (`50+` employees), D.C. (`1+`), Maryland (`1+`), Illinois (`15+`), Minnesota (`30+`), Massachusetts (`25+`), New Jersey (`10+`), Vermont (`5+`), Maine (eff. July 2026).
@@ -72,7 +72,7 @@ States with major job markets that still lack a statewide requirement to post sa
 
 ## 5. Volunteer Drafting Notes & Future Evidence Ideas
 
-When this draft graduates into a state campaign page (`intake-mode="firebase"` or `"static"`), the cleanest constituent evidence to collect alongside a ZIP code includes:
+When this draft graduates into a `states/us-<st>.json` overlay (with default `intake.mode: "static"` or optional chapter-owned `"firebase"`), the cleanest constituent evidence to collect alongside a ZIP code includes:
 1. **Screenshots of job postings omitting pay entirely** in target states.
 2. **Screenshots of ultra-wide ranges** (e.g., `$80k–$270k` or multi-level combined bands) or open-ended `"up to $X"` ads.
 3. **Screenshots of ambiguous OTE / startup equity claims** that omit guaranteed base cash pay.
