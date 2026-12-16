@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
    - Zero personal linkedin.com/in/ profile URLs or raw personal email/phone patterns
    Applies either `ready-for-triage` or `needs-receipt-or-cleanup` with a polite checklist comment. */
 
-const SHORTENER_HOSTS = new Set([
+export const SHORTENER_HOSTS = new Set([
   'bit.ly',
   'tinyurl.com',
   't.co',

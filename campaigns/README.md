@@ -24,18 +24,21 @@ A **Campaign Pack** (`campaign.json`) separates *what a campaign is asking for* 
 
 Each change carries a decision label that sets how much review it needs: corrections (`decision:correction`), new scoping briefs (`decision:scoping`), scoping → draft (`decision:draft`), state launches (`decision:state-launch`), draft → ready national promotion (`decision:promotion`, a 14-day final comment period with one position per active state chapter), pauses (`decision:pause`), and governance changes (`decision:governance`). See [`decisions/README.md`](../decisions/README.md) for the process and record template, and `docs/PARTICIPATION.md` in `laborethics/LaborEthics` for the full plan. This process is proposed and not yet enforced by CI.
 
-### Linking a campaign to its discussion threads (optional)
+### Linking a campaign to its discussion threads and decision records (optional)
 
 Once a maintainer opens a campaign's thread in the **Campaign Dossiers** Discussion category and one thread per open question in **Open Questions**, add their numbers to the pack so the public brief page links to the exact threads:
 
 ```json
 "community": {
   "discussionNumber": 42,
-  "openQuestionDiscussions": [43, 44, null]
+  "openQuestionDiscussions": [43, 44, null],
+  "decisions": ["decisions/2027-03-01-honest-pay-ranges-promotion.md"]
 }
 ```
 
 `openQuestionDiscussions[i]` matches the i-th open question; use `null` for a question without a thread yet. Never list more numbers than open questions.
+
+`decisions` lists the brief's merged decision records by path (`decisions/YYYY-MM-DD-<slug>-<type>.md`, see [`decisions/README.md`](../decisions/README.md)). The public brief page shows them as its decision history, and a `-promotion.md` record is what marks the 14-day comment period complete on its launch checklist. `scripts/validate.mjs` refuses a path that is malformed, repeated, or names a file that does not exist.
 
 ---
 

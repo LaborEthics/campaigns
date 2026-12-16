@@ -35,6 +35,8 @@ This folder holds one short record for every decision that changes what Labor Et
 decisions/YYYY-MM-DD-<slug>-<type>.md
 ```
 
+After the record is merged, add its path to the brief's `community.decisions` list (see [`campaigns/README.md`](../campaigns/README.md)) so the public brief page shows it.
+
 ## Template
 
 ```markdown

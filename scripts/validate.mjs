@@ -21,6 +21,8 @@ export const CAMPAIGN_STAGES = ['draft', 'ready'];
 export const ROLLOUT_STATUSES = ['verifying', 'live'];
 export const OPERATORS = ['official', 'chapter'];
 export const ELIGIBILITIES = ['target', 'open', 'excluded'];
+// Decision record types, as they end a record's file name (decisions/README.md).
+export const DECISION_RECORD_TYPES = ['correction', 'scoping', 'draft', 'state-launch', 'promotion', 'pause', 'governance'];
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -55,6 +57,28 @@ export function isValidIsoDate(value) {
   const [year, month, day] = value.split('-').map(Number);
   const dt = new Date(Date.UTC(year, month - 1, day));
   return dt.getUTCFullYear() === year && dt.getUTCMonth() === month - 1 && dt.getUTCDate() === day;
+}
+
+const DECISION_RECORD_PATH = /^decisions\/(\d{4}-\d{2}-\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/;
+
+// Returns { path, date, type } for a well-formed decision record path, or null.
+export function parseDecisionRecordPath(value) {
+  if (typeof value !== 'string') return null;
+  const match = DECISION_RECORD_PATH.exec(value);
+  if (!match || !isValidIsoDate(match[1])) return null;
+  // Longest type first, so "state-launch" is not read as a slug ending in "state" plus "launch".
+  const type = [...DECISION_RECORD_TYPES]
+    .sort((a, b) => b.length - a.length)
+    .find((candidate) => match[2].endsWith(`-${candidate}`));
+  return type ? { path: value, date: match[1], type } : null;
+}
+
+// A listed decision record has to be a file in this repository, or the brief page links nowhere.
+function missingDecisionRecords(rootDir, pack) {
+  const listed = Array.isArray(pack?.community?.decisions) ? pack.community.decisions : [];
+  return listed
+    .filter((rel) => parseDecisionRecordPath(rel) && !existsSync(join(rootDir, rel)))
+    .map((rel) => `community.decisions lists "${rel}", but that file does not exist`);
 }
 
 export function campaignFreshness(pack, now = new Date()) {
@@ -205,6 +229,23 @@ function makeProblemCollector() {
       } else {
         community.openQuestionDiscussions.forEach((v, i) => {
           if (v !== null && !isThread(v)) add(`${where}.openQuestionDiscussions[${i}] must be a positive whole number or null`);
+        });
+      }
+    }
+    // Optional decision history (decisions/README.md): repository-relative record paths named
+    // decisions/YYYY-MM-DD-<slug>-<type>.md. A path, never a URL.
+    if (has(community, 'decisions')) {
+      if (!Array.isArray(community.decisions)) {
+        add(`${where}.decisions must be a list of decision record paths`);
+      } else {
+        const seen = new Set();
+        community.decisions.forEach((v, i) => {
+          if (!parseDecisionRecordPath(v)) {
+            add(`${where}.decisions[${i}] must look like "decisions/YYYY-MM-DD-<slug>-<type>.md" with a real date and a known decision type`);
+          } else if (seen.has(v)) {
+            add(`${where}.decisions[${i}] repeats "${v}"`);
+          }
+          seen.add(v);
         });
       }
     }
@@ -579,6 +620,7 @@ export function validateCampaignsDirectory(rootDir) {
         continue;
       }
       const problems = checkCampaignPack(pack);
+      problems.push(...missingDecisionRecords(rootDir, pack));
       if (pack.slug !== slug) problems.push(`slug "${pack.slug}" does not match folder name "${slug}"`);
       if (problems.length > 0) {
         problems.forEach((p) => errors.push(`campaigns/${slug}/campaign.json: ${p}`));
@@ -600,6 +642,7 @@ export function validateCampaignsDirectory(rootDir) {
         continue;
       }
       const problems = checkScopingPack(pack);
+      problems.push(...missingDecisionRecords(rootDir, pack));
       if (pack.slug !== slug) problems.push(`slug "${pack.slug}" does not match folder name "${slug}"`);
       if (problems.length > 0) {
         problems.forEach((p) => errors.push(`campaigns/${slug}/scoping.json: ${p}`));

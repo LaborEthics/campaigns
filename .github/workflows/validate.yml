@@ -31,6 +31,9 @@ jobs:
       - name: Validate campaigns, scoping packs, and state overlays
         run: node scripts/validate.mjs
 
+      - name: Check issue triage against the shared receipt-check case table
+        run: node scripts/test_triage_issue.mjs
+
   triage-issue:
     name: Automated Issue Intake Check
     if: github.event_name == 'issues'
