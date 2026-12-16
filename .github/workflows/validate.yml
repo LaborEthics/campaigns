@@ -34,6 +34,9 @@ jobs:
       - name: Check issue triage against the shared receipt-check case table
         run: node scripts/test_triage_issue.mjs
 
+      - name: Run consent gate unit tests
+        run: node scripts/test_consent_gate.mjs
+
   triage-issue:
     name: Automated Issue Intake Check
     if: github.event_name == 'issues'
