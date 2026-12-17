@@ -12,21 +12,30 @@ on:
 
 permissions: {}
 
+concurrency:
+  # One run at a time per pull request, issue or branch. A newer commit on a pull request replaces
+  # the run before it; two edits to one issue are checked in turn, so their comments cannot cross.
+  group: validate-${{ github.event.pull_request.number || github.event.issue.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   validate:
     name: Validate Campaign Packs
     if: github.event_name == 'pull_request' || github.event_name == 'push'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Validate campaigns, scoping packs, and state overlays
         run: node scripts/validate.mjs
@@ -41,18 +50,23 @@ jobs:
     name: Automated Issue Intake Check
     if: github.event_name == 'issues'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       issues: write
       contents: read
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "20"
+          node-version: "22"
 
+      # The issue title and body are a stranger's text. They reach the script as environment
+      # variables only, never written into the command itself.
       - name: Check issue structure and primary-source links
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

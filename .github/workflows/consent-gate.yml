@@ -11,10 +11,17 @@ on:
 
 permissions: {}
 
+concurrency:
+  # One evaluation at a time per pull request, so a burst of comments and labels cannot write
+  # conflicting statuses. Runs are never cancelled part-way; the newest waiting one goes next.
+  group: consent-gate-${{ github.event.pull_request.number || github.event.issue.number || github.ref }}
+  cancel-in-progress: false
+
 jobs:
   evaluate:
     name: Evaluate Consent Gate
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
       pull-requests: write
@@ -22,13 +29,17 @@ jobs:
       statuses: write
     steps:
       # Always check out the trusted base branch only — never check out PR head code.
+      # (From v7 the checkout action also refuses a fork's code on this trigger unless a workflow
+      # sets allow-unsafe-pr-checkout. Never set it here.)
       - name: Check out base repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Evaluate stage labels and Ring 1 consent
         env:
