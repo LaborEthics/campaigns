@@ -54,13 +54,23 @@
     "repoUrl": "https://github.com/laborethics/campaigns",
     "folderPath": "campaigns/honest-pay-ranges",
     "discussionUrl": "https://github.com/laborethics/campaigns/discussions",
-    "issuesUrl": "https://github.com/laborethics/campaigns/issues?q=is%3Aopen+label%3Ahonest-pay-ranges"
+    "issuesUrl": "https://github.com/laborethics/campaigns/issues?q=is%3Aopen+label%3Ahonest-pay-ranges",
+    "discussionNumber": 2,
+    "openQuestionDiscussions": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
   },
   "companyField": {
     "label": "Issue encountered (optional)",
     "placeholder": "Optional — select an issue",
     "defaultLetterLine": "I ran into this pay-transparency gap myself: {{company}}.",
-    "allowOtherFor": ["other"]
+    "allowOtherFor": [
+      "other"
+    ]
   },
   "evidenceSection": {
     "heading": "Existing Laws & Loopholes",
@@ -223,6 +233,9 @@
       "label": "Third-party job board stripped or altered the posted pay range",
       "letterLine": "I recently encountered a job listing where a third-party job board stripped or altered the posted pay range."
     },
-    { "value": "other", "label": "Other pay-transparency gap" }
+    {
+      "value": "other",
+      "label": "Other pay-transparency gap"
+    }
   ]
 }

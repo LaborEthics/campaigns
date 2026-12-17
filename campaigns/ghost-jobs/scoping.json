@@ -25,6 +25,13 @@
     "repoUrl": "https://github.com/laborethics/campaigns",
     "folderPath": "campaigns/ghost-jobs",
     "discussionUrl": "https://github.com/laborethics/campaigns/discussions",
-    "issuesUrl": "https://github.com/laborethics/campaigns/issues?q=is%3Aopen+label%3Aghost-jobs"
+    "issuesUrl": "https://github.com/laborethics/campaigns/issues?q=is%3Aopen+label%3Aghost-jobs",
+    "discussionNumber": 3,
+    "openQuestionDiscussions": [
+      9,
+      10,
+      11,
+      12
+    ]
   }
 }
