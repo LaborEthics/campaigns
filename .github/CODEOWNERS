@@ -1,11 +1,11 @@
 # Default ownership: Labor Ethics maintainers review all briefs, scripts, and templates.
-* contact@laborethics.org
+* @LaborEthics/maintainers
 
 # Core validator and CI workflows
-/scripts/ contact@laborethics.org
-/.github/ contact@laborethics.org
-/AGENTS.md contact@laborethics.org
-/LICENSE contact@laborethics.org
+/scripts/ @LaborEthics/maintainers
+/.github/ @LaborEthics/maintainers
+/AGENTS.md @LaborEthics/maintainers
+/LICENSE @LaborEthics/maintainers
 
 # Per-state chapter overlays (add one line per onboarded state team). Reference organization teams,
 # not personal handles, so chapter rosters are not published in this file (decisions/README.md).
@@ -14,4 +14,4 @@
 # /campaigns/*/states/us-ca.json @laborethics/chapter-us-ca @laborethics/policy-reviewers
 #
 # Decision records and governance changes
-/decisions/ contact@laborethics.org
+/decisions/ @LaborEthics/maintainers
