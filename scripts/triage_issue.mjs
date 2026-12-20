@@ -8,6 +8,15 @@ import { pathToFileURL } from 'node:url';
    - Zero personal linkedin.com/in/ profile URLs or raw personal email/phone patterns
    Applies either `ready-for-triage` or `needs-receipt-or-cleanup` with a polite checklist comment. */
 
+export const TRIAGE_MARKER = '<!-- laborethics-issue-triage -->';
+const TRIAGE_BOT_LOGINS = new Set(['github-actions[bot]']);
+
+export function findTriageComment(comments = [], botLogins = TRIAGE_BOT_LOGINS) {
+  return comments.find(
+    (c) => botLogins.has(c?.user?.login || '') && String(c?.body || '').includes(TRIAGE_MARKER)
+  ) || null;
+}
+
 export const SHORTENER_HOSTS = new Set([
   'bit.ly',
   'tinyurl.com',
@@ -71,7 +80,7 @@ export function inspectIssueContent(title = '', body = '') {
     problems.push('Replace `http://` links with `https://` primary-source URLs.');
   }
   if (shortenerUrls.length > 0) {
-    problems.push(`Replace shortened links (${shortenerUrls.join(', ')}) with the direct \`https://\` destination URL.`);
+    problems.push(`Replace shortened links (${shortenerUrls.map((u) => `\`${u}\``).join(', ')}) with the direct \`https://\` destination URL.`);
   }
   if (linkedinUrls.length > 0) {
     problems.push('Remove personal `linkedin.com/in/` profile links. Cite companies, platforms, and public records—never individual recruiters.');
@@ -131,16 +140,27 @@ async function run() {
     await githubRequest(`/repos/${repo}/issues/${issueNumber}/labels`, 'POST', token, { labels: [nextLabel] });
   }
 
+  const comments = await githubRequest(`/repos/${repo}/issues/${issueNumber}/comments?per_page=100`, 'GET', token);
+  const existingComment = findTriageComment(Array.isArray(comments) ? comments : []);
+
   if (!result.ok) {
     const checklist = result.problems.map((item) => `- [ ] ${item}`).join('\n');
     const comment = [
+      TRIAGE_MARKER,
       'Thanks for submitting this! Before maintainers review it, please edit your issue to fix the item(s) below:',
       '',
       checklist,
       '',
       'Once updated, this automated check will re-run and mark it `ready-for-triage`.'
     ].join('\n');
-    await githubRequest(`/repos/${repo}/issues/${issueNumber}/comments`, 'POST', token, { body: comment });
+    if (existingComment) {
+      await githubRequest(`/repos/${repo}/issues/comments/${existingComment.id}`, 'PATCH', token, { body: comment });
+    } else {
+      await githubRequest(`/repos/${repo}/issues/${issueNumber}/comments`, 'POST', token, { body: comment });
+    }
+  } else if (existingComment) {
+    const resolvedBody = `${TRIAGE_MARKER}\nAll automated intake checks now pass — marked \`ready-for-triage\`.`;
+    await githubRequest(`/repos/${repo}/issues/comments/${existingComment.id}`, 'PATCH', token, { body: resolvedBody });
   }
 }
 

@@ -12,6 +12,9 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const STICKY_MARKER = '<!-- laborethics-consent-gate -->';
+export const STICKY_STATE_PREFIX = '<!-- laborethics-consent-gate-state:';
+export const STICKY_BOT_LOGINS = new Set(['github-actions[bot]']);
+const BRIEF_FILE_RE = /^campaigns\/[a-z0-9-]+\/(campaign|scoping)\.json$/;
 export const FCP_DAYS = {
   'decision:promotion': 14,
   'decision:pause': 14,
@@ -457,7 +460,61 @@ export function evaluateConsent({
   };
 }
 
-export function renderStickyComment(ev, { prNumber = null, repo = '' } = {}) {
+export function findStickyComment(existingComments = [], botLogins = STICKY_BOT_LOGINS) {
+  return existingComments.find(
+    (c) => botLogins.has(c?.user?.login || '') && String(c?.body || '').includes(STICKY_MARKER)
+  ) || null;
+}
+
+export function parseStickyState(body) {
+  const text = String(body || '');
+  const match = text.match(/<!-- laborethics-consent-gate-state:(\{[^\n]*\}) -->/);
+  if (!match) return null;
+  try {
+    const parsed = JSON.parse(match[1]);
+    return parsed && typeof parsed === 'object' ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function maxIso(a, b) {
+  if (!a) return b || null;
+  if (!b) return a;
+  return Date.parse(a) >= Date.parse(b) ? a : b;
+}
+
+export function resolveSubstantivePush({
+  fcpStartedAt,
+  headSha,
+  prevState = null,
+  changedBriefFiles = false,
+  compareFailed = false,
+  fallbackCommitAt = null,
+  now = new Date().toISOString()
+} = {}) {
+  const nowIso = new Date(now).toISOString();
+  const sameFcp = Boolean(fcpStartedAt && prevState && prevState.fcpStartedAt === fcpStartedAt);
+  let substantivePushAt = sameFcp ? (prevState.substantivePushAt || null) : null;
+
+  if (fcpStartedAt && sameFcp && prevState.lastSeenSha && headSha && prevState.lastSeenSha !== headSha) {
+    if (compareFailed || changedBriefFiles) {
+      substantivePushAt = nowIso;
+    }
+  }
+
+  return {
+    substantivePushAt,
+    substantiveCommitAt: maxIso(fallbackCommitAt, substantivePushAt),
+    nextState: {
+      fcpStartedAt: fcpStartedAt || null,
+      lastSeenSha: headSha || null,
+      substantivePushAt
+    }
+  };
+}
+
+export function renderStickyComment(ev, { prNumber = null, repo = '', state = null } = {}) {
   const modeLabel = ev.isBootstrap
     ? 'Bootstrap interim council (< 3 active state chapters)'
     : 'Chapter council (1 seat per active state chapter)';
@@ -517,6 +574,10 @@ export function renderStickyComment(ev, { prNumber = null, repo = '' } = {}) {
 
   if (repo) {
     lines.push('', `_Evaluated for \`${repo}\` using Ring 1 team membership._`);
+  }
+
+  if (state) {
+    lines.push('', `${STICKY_STATE_PREFIX}${JSON.stringify(state)} -->`);
   }
 
   return lines.join('\n');
@@ -715,7 +776,7 @@ async function fetchRecentActivityByUser(repo, token) {
 }
 
 async function upsertStickyComment(repo, prNumber, existingComments, body, token) {
-  const sticky = existingComments.find((c) => String(c.body || '').includes(STICKY_MARKER));
+  const sticky = findStickyComment(existingComments);
   if (sticky) {
     await ghApi(`/repos/${repo}/issues/comments/${sticky.id}`, {
       method: 'PATCH',
@@ -789,21 +850,45 @@ async function processPullRequest(repo, pr, { githubToken, appId, privateKeyPem 
   const [owner] = repo.split('/');
   const appToken = await fetchInstallationToken(repo, appId, privateKeyPem);
   const { chapters, maintainers, policyReviewers } = await fetchRing1Teams(owner, appToken);
-  const { fcpStartedAt, substantiveCommitAt } = await findFcpDates(repo, pr.number, githubToken);
+  const { fcpStartedAt, substantiveCommitAt: fallbackCommitAt } = await findFcpDates(repo, pr.number, githubToken);
   const lastActivityByUser = await fetchRecentActivityByUser(repo, githubToken);
   const rawComments = await ghPaginate(`/repos/${repo}/issues/${pr.number}/comments`, githubToken);
+
+  const prevSticky = findStickyComment(rawComments);
+  const prevState = parseStickyState(prevSticky?.body);
+  let changedBriefFiles = false;
+  let compareFailed = false;
+  if (fcpStartedAt && prevState?.fcpStartedAt === fcpStartedAt && prevState.lastSeenSha && prevState.lastSeenSha !== pr.head.sha) {
+    const compare = await ghApi(
+      `/repos/${repo}/compare/${encodeURIComponent(prevState.lastSeenSha)}...${encodeURIComponent(pr.head.sha)}`,
+      { token: githubToken, allow404: true }
+    );
+    if (!compare) {
+      compareFailed = true;
+    } else {
+      changedBriefFiles = (compare.files || []).some((f) => BRIEF_FILE_RE.test(f.filename));
+    }
+  }
+  const resolved = resolveSubstantivePush({
+    fcpStartedAt,
+    headSha: pr.head.sha,
+    prevState,
+    changedBriefFiles,
+    compareFailed,
+    fallbackCommitAt
+  });
 
   const mappedComments = rawComments.map((c) => ({
     id: c.id,
     author: c.user?.login || '',
     body: c.body || '',
-    createdAt: c.created_at
+    createdAt: c.updated_at || c.created_at
   }));
 
   const evaluation = evaluateConsent({
     decisionType: gate.decisionType,
     fcpStartedAt,
-    substantiveCommitAt,
+    substantiveCommitAt: resolved.substantiveCommitAt,
     chapters,
     maintainers,
     policyReviewers,
@@ -811,7 +896,7 @@ async function processPullRequest(repo, pr, { githubToken, appId, privateKeyPem 
     comments: mappedComments
   });
 
-  const stickyBody = renderStickyComment(evaluation, { prNumber: pr.number, repo });
+  const stickyBody = renderStickyComment(evaluation, { prNumber: pr.number, repo, state: resolved.nextState });
   await upsertStickyComment(repo, pr.number, rawComments, stickyBody, githubToken);
   await syncFcpLabels(repo, pr.number, labels, evaluation.fcpLabel, githubToken);
   await postCommitStatus(
