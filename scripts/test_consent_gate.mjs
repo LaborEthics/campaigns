@@ -11,10 +11,13 @@ import {
   STICKY_MARKER,
   detectRequiredStageLabel,
   evaluateConsent,
+  findStickyComment,
   mintGitHubAppJwt,
   parsePositionCommand,
+  parseStickyState,
   renderStickyComment,
-  requiresConsentGate
+  requiresConsentGate,
+  resolveSubstantivePush
 } from './consent_gate.mjs';
 
 let passed = 0;
@@ -363,6 +366,80 @@ test('mintGitHubAppJwt creates a valid RS256 token verifiable with the public ke
   verifier.update(`${headerB64}.${payloadB64}`);
   verifier.end();
   assert.equal(verifier.verify(publicKey, Buffer.from(sigB64, 'base64url')), true);
+});
+
+/* 7. Sticky comment ownership & anti-backdating state */
+test('findStickyComment ignores non-bot comments carrying STICKY_MARKER', () => {
+  const spoofed = { id: 1, user: { login: 'someone-else' }, body: `${STICKY_MARKER}\nfake` };
+  const bot = { id: 2, user: { login: 'github-actions[bot]' }, body: `${STICKY_MARKER}\nreal` };
+  assert.equal(findStickyComment([spoofed]), null);
+  assert.equal(findStickyComment([spoofed, bot])?.id, 2);
+});
+
+test('renderStickyComment and parseStickyState round-trip state and ignore corrupt markers', () => {
+  const ev = evaluateConsent({
+    decisionType: 'decision:promotion',
+    fcpStartedAt: '2026-12-01T00:00:00Z',
+    now: '2026-12-02T00:00:00Z',
+    chapters: { 'US-NY': ['ny-lead'] },
+    lastActivityByUser: { 'ny-lead': '2026-12-01T00:00:00Z' },
+    comments: []
+  });
+  const state = {
+    fcpStartedAt: '2026-12-01T00:00:00Z',
+    lastSeenSha: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+    substantivePushAt: '2026-12-02T00:00:00.000Z'
+  };
+  const md = renderStickyComment(ev, { prNumber: 7, repo: 'laborethics/campaigns', state });
+  assert.ok(md.startsWith(STICKY_MARKER));
+  assert.deepEqual(parseStickyState(md), state);
+  assert.equal(parseStickyState(`${STICKY_MARKER}\nno state`), null);
+  assert.equal(parseStickyState('<!-- laborethics-consent-gate-state:{not-json} -->'), null);
+});
+
+test('resolveSubstantivePush catches backdated brief pushes and fails closed on missing compare', () => {
+  const prevState = {
+    fcpStartedAt: '2026-12-01T00:00:00Z',
+    lastSeenSha: '1111111111111111111111111111111111111111',
+    substantivePushAt: null
+  };
+  const pushed = resolveSubstantivePush({
+    fcpStartedAt: '2026-12-01T00:00:00Z',
+    headSha: '2222222222222222222222222222222222222222',
+    prevState,
+    changedBriefFiles: true,
+    fallbackCommitAt: '2025-01-01T00:00:00Z',
+    now: '2026-12-13T12:00:00.000Z'
+  });
+  assert.equal(pushed.substantivePushAt, '2026-12-13T12:00:00.000Z');
+  assert.equal(pushed.substantiveCommitAt, '2026-12-13T12:00:00.000Z');
+
+  const forcePushed = resolveSubstantivePush({
+    fcpStartedAt: '2026-12-01T00:00:00Z',
+    headSha: '3333333333333333333333333333333333333333',
+    prevState,
+    compareFailed: true,
+    now: '2026-12-14T00:00:00.000Z'
+  });
+  assert.equal(forcePushed.substantivePushAt, '2026-12-14T00:00:00.000Z');
+
+  const docsOnly = resolveSubstantivePush({
+    fcpStartedAt: '2026-12-01T00:00:00Z',
+    headSha: '4444444444444444444444444444444444444444',
+    prevState: pushed.nextState,
+    changedBriefFiles: false,
+    now: '2026-12-15T00:00:00.000Z'
+  });
+  assert.equal(docsOnly.substantivePushAt, '2026-12-13T12:00:00.000Z');
+
+  const sameHead = resolveSubstantivePush({
+    fcpStartedAt: '2026-12-01T00:00:00Z',
+    headSha: docsOnly.nextState.lastSeenSha,
+    prevState: docsOnly.nextState,
+    changedBriefFiles: true,
+    now: '2026-12-16T00:00:00.000Z'
+  });
+  assert.equal(sameHead.substantivePushAt, '2026-12-13T12:00:00.000Z');
 });
 
 if (failures.length) {

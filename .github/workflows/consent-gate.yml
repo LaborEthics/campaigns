@@ -20,6 +20,7 @@ concurrency:
 jobs:
   evaluate:
     name: Evaluate Consent Gate
+    if: github.event_name != 'issue_comment' || github.event.issue.pull_request
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

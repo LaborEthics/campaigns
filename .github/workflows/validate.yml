@@ -46,6 +46,9 @@ jobs:
       - name: Run consent gate unit tests
         run: node scripts/test_consent_gate.mjs
 
+      - name: Check GitHub Actions workflow hygiene
+        run: node scripts/test_workflow_hygiene.mjs
+
   triage-issue:
     name: Automated Issue Intake Check
     if: github.event_name == 'issues'
