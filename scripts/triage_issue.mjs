@@ -17,13 +17,17 @@ export const SHORTENER_HOSTS = new Set([
   'is.gd',
   'buff.ly',
   'shorturl.at',
-  'rb.gy'
+  'rb.gy',
+  'lnkd.in',
+  'cutt.ly',
+  'rebrand.ly',
+  'tiny.cc'
 ]);
 
 const URL_MATCH = /https?:\/\/[^\s)>"'`]+/gi;
 const PERSONAL_LINKEDIN = /(?:^|\/\/|\.)linkedin\.com\/in\//i;
-const EMAIL_PATTERN = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi;
-const PHONE_PATTERN = /\b(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}\b/g;
+const EMAIL_PATTERN = /(?<![a-z0-9._%+-])[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi;
+const PHONE_PATTERN = /(?<![A-Za-z0-9_])(?:(?:\+1[-.\s]?|1[-.\s])?(?:\(\d{3}\)[-.\s]?|\d{3}[-.\s])\d{3}[-.\s]\d{4}|\+1\d{10})(?![A-Za-z0-9_])/g;
 
 export function inspectIssueContent(title = '', body = '') {
   const text = `${title}\n${body}`;
@@ -42,7 +46,7 @@ export function inspectIssueContent(title = '', body = '') {
     } catch {
       continue;
     }
-    const host = parsed.hostname.toLowerCase();
+    const host = parsed.hostname.toLowerCase().replace(/\.+$/, '').replace(/^www\./, '');
     if (PERSONAL_LINKEDIN.test(cleaned)) {
       linkedinUrls.push(cleaned);
     } else if (SHORTENER_HOSTS.has(host)) {
